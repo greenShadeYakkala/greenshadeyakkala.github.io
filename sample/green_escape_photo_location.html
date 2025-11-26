@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Green Canopy — Photo Location in Yakkala</title>
+  <meta name="description" content="Green Escape — a modern minimal outdoor photo location in Yakkala. Perfect for couples, families, birthdays and anniversaries. 3-hour session: LKR 5,000. Parking available.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden>
+    <div style="position:relative;max-width:var(--maxw);margin:0 auto;padding:60px 28px">
+      <div class="gradient-anim"><div class="pulse"></div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark">GC</div>
+        <div>
+          <div style="font-weight:700">Green Canopy</div>
+          <div style="font-size:12px;color:var(--muted)">Yakkala — Near Colombo–Kandy Rd</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#book">Book</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="hero">
+        <div class="hero-left fadeIn" id="heroLeft">
+          <div class="eyebrow">Hidden green retreat</div>
+          <h1>Discover a quiet <br>green canopy for portraits</h1>
+          <p class="lead">A modern, minimal outdoor location with soft natural light beneath twin rubber-tree arches — tailored for couples, families and creative shoots. Easy access from the main road, private parking and intimate sessions.</p>
+
+          <div class="cta-row">
+            <a class="btn" href="#book">Reserve (LKR 5,000)</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/Yakkala+Sri+Lanka" target="_blank">Open map</a>
+          </div>
+
+          <div class="facts" style="margin-top:18px">
+            <div class="fact"><small class="small">Session</small><strong>3 hours</strong></div>
+            <div class="fact"><small class="small">Price</small><strong>LKR 5,000</strong></div>
+            <div class="fact"><small class="small">Parking</small><strong>Available</strong></div>
+          </div>
+        </div>
+
+        <aside class="card fadeIn" id="heroCard">
+          <div style="display:flex;align-items:center;gap:12px;justify-content:space-between">
+            <div>
+              <div class="small">Ideal for</div>
+              <div style="font-weight:700">Weddings • Couples • Families</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Location</div>
+              <div style="font-weight:700">Yakkala, Western Province</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:12px;align-items:center">
+            <div style="flex:1">
+              <div class="price">LKR 5,000</div>
+              <div class="small">per 3-hour session</div>
+            </div>
+            <div>
+              <a class="btn" href="#book">Book</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+<section id="about" class="section">
+        <div class="wrap">
+          <h2>About Green Canopy</h2>
+          <p class="lead fadeIn show">Nestled in the heart of Yakkala, our photo location features stunning rubber tree arches creating a natural green canopy. The lush greenery and dappled sunlight provide the perfect backdrop for your special moments. </p>
+        </div>
+      </section>
+
+      <section id="seasions" class="section">
+        <div class="wrap">
+             <aside class="reveal" style="align-self:stretch">
+          <div class="compare" id="compare">
+            <!-- bottom image (after) -->
+            <img src="assets/images/13.webp" alt="After - golden hour" aria-hidden>
+            <!-- top image (before) inside clipping -->
+            <div id="topImage" style="position:absolute;inset:0;overflow:hidden">
+              <img src="assets/images/12.jpeg" alt="Before - morning" style="width:100%;height:100%;object-fit:cover;display:block;transform:translateZ(0);">
+            </div>
+            <div class="resize-handle" id="handle"></div>
+            <div class="handle-dot" aria-hidden></div>
+          </div>
+        </aside></div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="wrap">
+          <h2>Gallery</h2>
+          <div class="gallery" id="gallery">
+            <div class="tile"><img src="assets/images/12.jpeg" alt="Couple in trees"></div>
+            <div class="tile"><img src="assets/images/14.webp" alt="Family shoot"></div>
+            <div class="tile"><img src="assets/images/11.webp" alt="Portrait"></div>
+            <div class="tile"><img src="assets/images/13.webp" alt="Couple smiling"></div>
+            <div class="tile"><img src="assets/images/12.jpeg" alt="Birthday shoot"></div>
+            <div class="tile"><img src="assets/images/11.webp" alt="Anniversary couple"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="book" class="section">
+        <div class="wrap">
+          <h2>Book Your Session</h2>
+          <div class="booking">
+            <form class="booking-form" id="bookForm" onsubmit="return submitBooking(event)">
+              <div class="field"><input name="name" placeholder="Full name" required></div>
+              <div class="field"><input name="phone" placeholder="Phone / WhatsApp" required></div>
+              <div class="field"><input name="email" placeholder="Email (optional)"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <input name="date" type="date" required>
+                <select name="slot" required>
+                  <option value="morning">Morning (8am - 11am)</option>
+                  <option value="afternoon">Afternoon (12pm - 3pm)</option>
+                  <option value="evening">Evening (4pm - 7pm)</option>
+                </select>
+              </div>
+              <div class="field"><textarea name="message" placeholder="Notes or photographer info (optional)"></textarea></div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn" type="submit">Request Booking</button>
+                <a class="btn ghost" href="https://www.google.com/maps/search/Yakkala+Sri+Lanka" target="_blank">Map</a>
+              </div>
+            </form>
+
+            <aside style="width:320px;min-width:220px">
+              <div class="card">
+                <div style="font-size:14px;color:var(--muted)">Price</div>
+                <div style="font-weight:700;font-size:20px;margin-top:6px">LKR 5,000</div>
+                <div style="margin-top:12px;color:var(--muted);font-size:14px">Includes 3-hour private access. Deposit required to confirm. Contact for multi-day or event pricing.</div>
+                <div style="margin-top:12px"><strong>Parking:</strong> On-site available</div>
+                <div style="margin-top:12px"><a href="mailto:info@greenescape.lk">info@greenescape.lk</a></div>
+                <div style="margin-top:10px"><a href="tel:+9477xxxxxxx">+94 77 xxxxxxx</a></div>
+              </div>
+            </aside>
+          </div>
+          <div id="note" style="margin-top:12px;color:var(--muted)"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700">Green Escape — Yakkala</div>
+          <div style="color:var(--muted);font-size:13px">Private natural location • Rubber tree arches • Near Colombo–Kandy main road</div>
+        </div>
+        <div style="color:var(--muted);font-size:13px">© <span id="year"></span> Green Escape</div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="lb" id="lb"><img id="lbImg" src="" alt="preview"></div>
+  <a class="wa" href="https://wa.me/9477xxxxxxx?text=Hi%20Green%20Escape%20I%27d%20like%20to%20book%20a%20session" target="_blank" aria-label="WhatsApp">📲</a>
+   <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Green Shade – Yakkala</title>
+    <meta
+      name="description"
+      content="Green Shade – private natural photo location in Yakkala for weddings, birthdays, and portraits."
+    />
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="mark">GS</div>
+          <div>
+            <div style="font-weight: 700">Green Shade</div>
+            <div style="font-size: 12px; color: var(--muted)">
+              Photo Location - Yakkala – Near Colombo–Kandy Rd
+            </div>
+          </div>
+        </div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#occasions">Occasions</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#book">Book</a>
+        </nav>
+        <button
+          class="menu-toggle"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle menu"
+        >
+          ☰
+        </button>
+      </header>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-nav" id="mobileNav">
+        <button
+          class="close-menu"
+          onclick="toggleMobileMenu()"
+          aria-label="Close menu"
+        >
+          ✕
+        </button>
+        <a href="#about" onclick="toggleMobileMenu()">About</a>
+        <a href="#occasions" onclick="toggleMobileMenu()">Occasions</a>
+        <a href="#gallery" onclick="toggleMobileMenu()">Gallery</a>
+        <a href="#book" onclick="toggleMobileMenu()">Book</a>
+      </div>
+
+      <!-- HERO -->
+      <div class="hero-wrap" aria-hidden="true">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-card">
+            <div class="eyebrow">Hidden green retreat</div>
+            <h1>A Hidden Green Shade for Your Perfect Shoot</h1>
+            <p class="lead">
+              Private outdoor location framed by natural rubber-tree arches –
+              soft light, intimate sessions, and easy access from the main road.
+            </p>
+            <div class="cta-row">
+              <a class="btn" href="#book">Reserve (3-hour session)</a>
+              <a
+                class="btn ghost"
+                href="https://www.google.com/maps/search/Yakkala+Sri+Lanka"
+                target="_blank"
+                >View Map</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT + SEASONS -->
+      <section class="about-seasons" id="about">
+        <div class="about">
+          <h2>About Green Shade</h2>
+          <p>
+            Green Shade is a calm, private outdoor location framed by twin
+            rubber-tree arches that create soft, dappled light – ideal for
+            weddings, couples, families and milestone shoots. Sessions are kept
+            small to preserve privacy and the grounds.
+          </p>
+
+          <div
+            style="
+              margin-top: 12px;
+              padding: 10px;
+              border-radius: 10px;
+              background: #fff;
+              border: 1px solid rgba(0, 0, 0, 0.04);
+            "
+          >
+            <div style="font-weight: 700">Price</div>
+            <div style="color: var(--muted); font-size: 13px">
+              3-hour session – <strong>LKR 5,000</strong>
+            </div>
+          </div>
+
+          <div class="map-wrap" style="margin-top: 12px">
+            <iframe
+              class="map-iframe"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.0946377439163!2d80.0376876!3d7.1150309!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2fd007f186f2f%3A0xdfa7c3cf76a0f23f!2sGreen%20Shade%20-%20Photo%20Location!5e0!3m2!1sen!2slk!4v1764154122937!5m2!1sen!2slk"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="features" aria-hidden="true">
+            <div class="feature">
+              <div class="icon">🚗</div>
+              <div><strong>Free Parking</strong></div>
+            </div>
+            <div class="feature">
+              <div class="icon">📍</div>
+              <div><strong>Easy Access</strong></div>
+            </div>
+            <div class="feature">
+              <div class="icon">🌿</div>
+              <div><strong>Natural Lighting</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2>Seasonal View – Same Spot</h2>
+          <div class="compare" id="compare" aria-hidden="true">
+            <img class="base" src="assets/images/12.jpeg" alt="Base view" />
+            <div class="top" id="topLayer">
+              <img src="assets/images/12.jpeg" alt="Top toned view" />
+            </div>
+            <div class="label-left">Summer View</div>
+            <div class="label-right">Winter View</div>
+            <div
+              class="handle"
+              id="handle"
+              role="slider"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+              tabindex="0"
+            >
+              <div class="dot">◀ ▶</div>
+            </div>
+          </div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 8px">
+            Drag the handle to smoothly reveal seasonal tones. Touch & mouse
+            supported.
+          </div>
+        </div>
+      </section>
+
+      <!-- OCCASIONS -->
+      <section class="occasions-section" id="occasions">
+        <h2 style="text-align: center; margin: 0 0 6px">
+          Perfect For Every Occasion
+        </h2>
+        <p style="text-align: center; color: var(--muted); margin-bottom: 16px">
+          From weddings to family portraits – capture your moments in our green
+          retreat.
+        </p>
+        <div class="occasions" aria-hidden="true">
+          <div class="occ">
+            <strong>Weddings</strong>
+            <div class="muted">Romantic pre-wedding and wedding day shoots</div>
+          </div>
+          <div class="occ">
+            <strong>Birthdays</strong>
+            <div class="muted">
+              Kids, adults, and milestone birthday celebrations
+            </div>
+          </div>
+          <div class="occ">
+            <strong>Anniversaries</strong>
+            <div class="muted">Capture your love story in nature's embrace</div>
+          </div>
+          <div class="occ">
+            <strong>Family Portraits</strong>
+            <div class="muted">Create timeless memories with loved ones</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery" aria-live="polite">
+          <div class="tile">
+            <img
+              src="assets/images/compressed_wide2.webp"
+              alt="Gallery image 1"
+              loading="lazy"
+            />
+          </div>
+          <div class="tile">
+            <img
+              src="assets/images/compressed_wide3.webp"
+              alt="Gallery image 2"
+              loading="lazy"
+            />
+          </div>
+          <div class="tile">
+            <img
+              src="assets/images/compressed_wide4.webp"
+              alt="Gallery image 3"
+              loading="lazy"
+            />
+          </div>
+          <div class="tile">
+            <img
+              src="assets/images/compressed_wide5.webp"
+              alt="Gallery image 4"
+              loading="lazy"
+            />
+          </div>
+          <div class="tile">
+            <img
+              src="assets/images/compressed_wide6.webp"
+              alt="Gallery image 5"
+              loading="lazy"
+            />
+          </div>
+          <div class="tile">
+            <img
+              src="assets/images/compressed_wide7.webp"
+              alt="Gallery image 6"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOK -->
+      <section id="book">
+        <h2>Book Your Session</h2>
+        <div class="booking">
+          <form
+            class="booking-form"
+            id="bookForm"
+            onsubmit="return submitBooking(event)"
+            aria-label="Booking form"
+          >
+            <input name="name" placeholder="Full name" required />
+            <input name="phone" placeholder="Phone / WhatsApp" required />
+            <input name="email" placeholder="Email (optional)" />
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"
+            >
+              <input name="date" type="date" required />
+              <select name="slot" required>
+                <option>Morning (8am - 11am)</option>
+                <option>Afternoon (12pm - 3pm)</option>
+                <option>Evening (4pm - 7pm)</option>
+              </select>
+            </div>
+            <textarea
+              name="message"
+              placeholder="Notes (optional)"
+              rows="4"
+            ></textarea>
+            <button type="submit">Request Booking</button>
+          </form>
+
+          <aside class="booking-info">
+            <div style="font-weight: 700; font-size: 18px; color: var(--green)">
+              Private 3-hour session
+            </div>
+            <div style="font-size: 24px; font-weight: 700; margin: 4px 0">
+              LKR 5,000
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(0, 0, 0, 0.08);
+                color: var(--muted);
+                font-size: 14px;
+              "
+            >
+              Deposit required to confirm. Contact for wedding packages.
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(0, 0, 0, 0.08);
+              "
+            >
+              <div style="margin-bottom: 8px"><strong>Contact Us</strong></div>
+              <div style="margin-bottom: 4px">
+                📧
+                <a href="mailto:contact.green.shade@gmail.com" style="color: var(--green)"
+                  >contact.green.shade@gmail.com</a
+                >
+              </div>
+              <div>
+                📱
+                <a href="tel:+94706400610" style="color: var(--green)"
+                  >+94 70 640 0610</a
+                >
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+          "
+        >
+          <div>
+            <strong>Green Shade – Yakkala</strong><br /><span
+              style="font-size: 13px; color: var(--muted)"
+              >Private natural photo location</span
+            >
+          </div>
+          <div style="color: var(--muted); font-size: 13px">
+            © <span id="year"></span> Green Shade
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Lightbox -->
+    <div
+      id="lb"
+      style="
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      "
+    >
+      <img
+        id="lbImg"
+        src=""
+        alt=""
+        style="
+          max-width: 92%;
+          max-height: 86%;
+          border-radius: 10px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        "
+      />
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nature Frame — Photo Location in Yakkala</title>
+  <meta name="description" content="Rent a lush rubber-tree photo location in Yakkala, near Colombo-Kandy road. Perfect for weddings, family shoots, birthdays and anniversaries. 3-hour session — 5,000 LKR.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green-600: #2f7a4e;
+      --green-400: #5fb17a;
+      --beige: #f7f3ee;
+      --accent: #d9f3e0;
+      --muted: #6b6b6b;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 28px rgba(15,23,42,0.12);
+      --radius: 14px;
+      --max-width: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#18362f}
+    a{color:inherit}
+
+    /* Page layout */
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* NAV */
+    header{position:fixed;top:16px;left:0;right:0;z-index:60;display:flex;justify-content:center;pointer-events:none}
+    .nav-inner{pointer-events:auto;background:linear-gradient(90deg, rgba(255,255,255,0.65), rgba(255,255,255,0.55));backdrop-filter:blur(6px);padding:10px 18px;border-radius:999px;box-shadow:var(--shadow);display:flex;gap:18px;align-items:center}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--green-400),var(--green-600));color:white;font-weight:700;font-family:Playfair Display}
+    nav a{font-weight:600;color:#0e3928;text-decoration:none}
+
+    /* Hero */
+    .hero{min-height:72vh;display:flex;align-items:flex-end;padding:40px 0 120px;position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(14,57,40,0.18) 20%, rgba(255,255,255,0.02) 60%);pointer-events:none}
+    .hero-bg{position:absolute;inset:0;background-image:url('assets/images/11.webp');background-size:cover;background-position:center;transform:scale(1.05);filter:contrast(95%);}
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:end}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.82));padding:28px;border-radius:18px;box-shadow:var(--shadow)}
+    h1{font-family:Playfair Display,serif;font-size:34px;margin:0 0 10px}
+    .kw{text-transform:uppercase;font-size:12px;letter-spacing:1.6px;color:var(--muted);font-weight:700}
+    .lead{color:#0a2b20;font-size:15px;line-height:1.5}
+
+    /* Typewriter */
+    .typewriter{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid rgba(14,57,40,0.6);padding-right:6px}
+
+    /* features card */
+    .features{display:flex;flex-direction:column;gap:12px}
+    .chip{display:flex;gap:10px;align-items:center;background:var(--accent);padding:10px;border-radius:10px;font-weight:600}
+    .chip .emoji{font-size:18px}
+
+    /* Gallery */
+    .section{padding:72px 0}
+    .section h2{font-family:Playfair Display;font-size:24px;margin:0 0 18px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery-item{position:relative;overflow:hidden;border-radius:12px;min-height:180px;background:#ddd;cursor:pointer;transform:translateY(10px);opacity:0;transition:all .6s cubic-bezier(.2,.95,.2,1)}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s ease}
+    .gallery-item:hover img{transform:scale(1.08)}
+
+    /* Package */
+    .package{display:flex;gap:18px;align-items:center}
+    .price-box{background:linear-gradient(180deg,var(--green-400),var(--green-600));color:white;padding:20px;border-radius:12px;min-width:140px;text-align:center}
+    .price-box .price{font-size:22px;font-weight:700}
+    .book-btn{display:inline-block;background:var(--green-600);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* Booking form */
+    .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form input,.form textarea{padding:12px;border-radius:8px;border:1px solid #e6e6e6;font-size:14px}
+    .form textarea{grid-column:1/ -1;min-height:110px;resize:vertical}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid rgba(0,0,0,0.04);margin-top:40px}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(8,12,10,0.7);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .25s}
+    .lightbox.open{opacity:1;pointer-events:auto}
+    .lightbox img{max-width:92%;max-height:86%;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .form{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      h1{font-size:28px}
+      .gallery-grid{grid-template-columns:1fr}
+      header{top:12px}
+    }
+
+    /* small micro animation */
+    .reveal{transform:translateY(12px);opacity:0;transition:all .7s cubic-bezier(.2,.95,.2,1)}
+    .reveal.in{transform:none;opacity:1}
+
+    /* WhatsApp floating */
+    .wa{position:fixed;right:18px;bottom:18px;background:#25D366;width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:white;box-shadow:0 12px 28px rgba(0,0,0,0.15);z-index:70}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner container">
+      <div class="brand">
+        <div class="logo">NF</div>
+        <div>
+          <div style="font-weight:700">Nature Frame</div>
+          <div style="font-size:12px;color:var(--muted)">Yakkala — Near Colombo–Kandy Road</div>
+        </div>
+      </div>
+      <nav style="margin-left:18px;display:flex;gap:12px;align-items:center">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#booking">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden></div>
+      <div class="container hero-grid">
+        <div class="hero-card reveal">
+          <div class="kw">Outdoor Photo Location</div>
+          <h1>Capture your story <span class="typewriter" id="typewriter">in a green frame.</span></h1>
+          <p class="lead">A quiet, lush spot framed by two natural rubber-tree arches — perfect for wedding portraits, family photos, birthdays and anniversaries. Private, easy access (1 km from Colombo–Kandy main road) with dedicated parking.</p>
+
+          <div style="margin-top:18px" class="features">
+            <div class="chip"><span class="emoji">🕒</span> 3-hour session — <strong>5,000 LKR</strong></div>
+            <div class="chip"><span class="emoji">🚗</span> Parking available on-site</div>
+            <div class="chip"><span class="emoji">🌿</span> Green rubber-tree arches & natural light</div>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" style="align-self:start">
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700">Quick booking</div>
+              <div style="margin-top:8px;font-weight:700;font-size:18px">3-hour session — 5,000 LKR</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)">Location</div>
+              <div style="font-weight:700">Yakkala, Western Province</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px" class="package">
+            <div class="price-box">
+              <div style="font-size:12px;opacity:0.9">Starting price</div>
+              <div class="price">LKR 5,000</div>
+              <div style="font-size:12px;margin-top:6px">3 hours</div>
+            </div>
+
+            <div style="flex:1">
+              <p style="margin:0 0 12px;color:var(--muted)">Reserve your slot now — small groups only to preserve the space. Booking is confirmed after deposit (details during contact).</p>
+              <a class="book-btn" href="#booking">Book Now</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>About Nature Frame</h2>
+      <p class="lead reveal">Nature Frame is a private outdoor location in Yakkala with a natural pair of rubber-tree arches that create a beautiful green tunnel and soft, diffused light — ideal for romantic portraits and family memories. Easy access from the Colombo–Kandy main road (approx 1 km off the main road). We keep sessions intimate to protect the natural setting.</p>
+    </section>
+
+    <section id="gallery" class="section container">
+      <h2>Gallery — Recent Shoots</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Images: Unsplash placeholders -->
+        <div class="gallery-item" tabindex="0"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b8d4d6f28c3a2ad8b3e2d7f9c9a0b6c" alt="Couple under trees"></div>
+        <div class="gallery-item" tabindex="0"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=97a6f7d8e9d6d5a5c6d7e8f9a0b1c2d3" alt="Family photoshoot"></div>
+        <div class="gallery-item" tabindex="0"><img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c9c6d5c4b3a2f1e0d9c8b7a6f5e4d3c" alt="Nature portrait"></div>
+        <div class="gallery-item" tabindex="0"><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d" alt="Wedding portrait"></div>
+        <div class="gallery-item" tabindex="0"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=ad3a4b5c6d7e8f90123456789abcdef0" alt="Birthday shoot"></div>
+        <div class="gallery-item" tabindex="0"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=23456789abcdef0123456789abcdef01" alt="Anniversary couple"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section container">
+      <h2>Pricing & Details</h2>
+      <p class="lead reveal">Simple, transparent pricing to keep things easy for couples and families.</p>
+      <div style="display:flex;gap:18px;margin-top:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px;background:var(--beige);padding:18px;border-radius:12px;box-shadow:var(--shadow)">
+          <div style="font-weight:700;font-size:18px">Standard Session</div>
+          <div style="color:var(--muted);margin-top:8px">3-hour session — <strong>LKR 5,000</strong></div>
+          <ul style="margin-top:12px;color:var(--muted);padding-left:18px">
+            <li>Private location access</li>
+            <li>Parking on-site</li>
+            <li>Flexible timing (golden hour recommended)</li>
+          </ul>
+        </div>
+
+        <div style="flex:1;min-width:220px;background:linear-gradient(180deg,#fff,#f7fff7);padding:18px;border-radius:12px;box-shadow:var(--shadow)">
+          <div style="font-weight:700;font-size:18px">Add-ons & Notes</div>
+          <div style="color:var(--muted);margin-top:8px">Extra hour — negotiable. For weddings or large events please contact for custom pricing.</div>
+          <div style="margin-top:12px;color:var(--muted)">Deposit required to confirm a booking. We keep sessions small to protect the space and maintain privacy.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section container">
+      <h2>Book Your Session</h2>
+      <p class="lead reveal">Fill the form or contact via WhatsApp to reserve a slot. We'll reply with payment details and directions.</p>
+
+      <form id="bookingForm" class="form" onsubmit="return handleBooking(event)">
+        <input name="name" placeholder="Full name" required />
+        <input name="phone" placeholder="Phone / WhatsApp" required />
+        <input name="email" placeholder="Email (optional)" />
+        <input name="date" type="date" required />
+        <select name="slot" required>
+          <option value="morning">Morning (8am - 11am)</option>
+          <option value="afternoon">Afternoon (12pm - 3pm)</option>
+          <option value="evening">Evening (4pm - 7pm)</option>
+        </select>
+        <textarea name="message" placeholder="Any special requests (optional)"></textarea>
+        <div style="grid-column:1/-1;display:flex;gap:12px;align-items:center">
+          <button class="book-btn" type="submit">Request Booking</button>
+          <a class="book-btn" href="https://www.google.com/maps/search/Yakkala+Sri+Lanka" target="_blank" style="background:#0b5f3b">Open map</a>
+        </div>
+      </form>
+
+      <div id="bookingNote" style="margin-top:12px;color:var(--muted);font-size:14px"></div>
+    </section>
+
+    <footer class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700">Nature Frame — Yakkala</div>
+          <div style="color:var(--muted);font-size:13px">Near Colombo–Kandy main road • Private outdoor location • Parking available</div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <a href="mailto:info@natureframe.lk">info@natureframe.lk</a>
+          <a href="tel:+9477xxxxxxx">+94 77 xxxxxxx</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden>
+    <img src="" alt="Large preview" id="lightboxImg" />
+  </div>
+
+  <a class="wa" href="https://wa.me/9477xxxxxxx?text=Hi%20Nature%20Frame%20I%27d%20like%20to%20book%20a%20session" target="_blank" aria-label="WhatsApp">📲</a>
+
+  <script>
+    // Typewriter effect simple
+    (function(){
+      const el = document.getElementById('typewriter');
+      const text = 'in a green frame.';
+      let i=0;
+      function step(){
+        el.textContent = text.slice(0,i);
+        i++;
+        if(i<=text.length) setTimeout(step,80);
+        else el.style.borderRight = 'none';
+      }
+      setTimeout(step,600);
+    })();
+
+    // Intersection Observer for reveal animations
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          e.target.classList.remove('reveal');
+        }
+      })
+    },{threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(n=>obs.observe(n));
+
+    // Gallery appear animation
+    const items = document.querySelectorAll('.gallery-item');
+    items.forEach((it,i)=>{
+      setTimeout(()=>{it.style.transform='none';it.style.opacity=1;}, 120*i);
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.getElementById('galleryGrid').addEventListener('click', e=>{
+      const target = e.target.closest('.gallery-item');
+      if(!target) return;
+      const img = target.querySelector('img');
+      lightboxImg.src = img.src.replace('w=800','w=1600');
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden','false');
+    });
+    lightbox.addEventListener('click', ()=>{lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true')});
+    document.addEventListener('keydown', e=>{if(e.key==='Escape') lightbox.classList.remove('open')});
+
+    // Booking form handling (local demo)
+    function handleBooking(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const obj = Object.fromEntries(data.entries());
+      // Basic validation & message
+      document.getElementById('bookingNote').textContent = 'Thank you, ' + (obj.name||'') + '. We received your request for ' + obj.date + '. We will contact you on ' + (obj.phone||'') + '. (This demo does not send emails.)';
+
+      // For production: replace with fetch to backend or EmailJS.
+      form.reset();
+      return false;
+    }
+
+    // Tiny parallax effect on hero
+    (function(){
+      const bg = document.querySelector('.hero-bg');
+      window.addEventListener('scroll', ()=>{
+        const sc = window.scrollY/12;
+        bg.style.transform = `translateY(${sc}px) scale(1.05)`;
+      },{passive:true});
+    })();
+  </script>
+</body>
+</html>

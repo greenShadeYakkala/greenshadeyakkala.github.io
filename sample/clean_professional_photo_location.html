@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Green Escape — Clean & Professional</title>
+    <meta
+      name="description"
+      content="Green Escape — professional outdoor photo location in Yakkala. Before/After comparisons, gallery, testimonials, Google Maps and quick WhatsApp contact. 3-hour session LKR 5,000."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --white: #ffffff;
+        --bg: #f6faf7;
+        --muted: #6b6b6b;
+        --green: #247a4e;
+        --accent: #a8e6c9;
+        --card: #ffffff;
+        --shadow: 0 14px 40px rgba(10, 20, 12, 0.06);
+        --maxw: 1100px;
+        --radius: 12px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, Arial;
+        background: var(--bg);
+        color: #0c2d1f;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      /* Top nav */
+      header {
+        position: sticky;
+        top: 12px;
+        z-index: 60;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(6px);
+        padding: 10px 14px;
+        border-radius: 999px;
+        box-shadow: var(--shadow);
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #bdebd0, var(--green));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #042618;
+        font-family: Poppins;
+      }
+      nav a {
+        margin-left: 14px;
+        text-decoration: none;
+        font-weight: 600;
+        color: #06321f;
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 24px;
+        align-items: center;
+        padding: 48px 0;
+      }
+      .hero-card {
+        background: var(--card);
+        padding: 32px;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }
+      h1 {
+        font-family: Poppins, system-ui;
+        font-size: 34px;
+        margin: 0 0 8px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+      }
+      .btn {
+        background: var(--green);
+        color: white;
+        padding: 12px 16px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--green);
+        border: 1.5px solid rgba(36, 122, 78, 0.12);
+      }
+
+      /* Before/After slider */
+      .compare {
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: var(--shadow);
+        min-height: 260px;
+      }
+      .compare img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .resize-handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        background: linear-gradient(180deg, #fff0, rgba(255, 255, 255, 0.6));
+        transform: translateX(-1px);
+        cursor: ew-resize;
+      }
+      .handle-dot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 20px rgba(10, 20, 12, 0.12);
+      }
+      .handle-dot:after {
+        content: "◀ ▶";
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* Gallery */
+      .section {
+        padding: 56px 0;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .thumb {
+        border-radius: 10px;
+        overflow: hidden;
+        min-height: 140px;
+        background: #eaf7ee;
+        cursor: pointer;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s;
+      }
+      .thumb:hover img {
+        transform: scale(1.05);
+      }
+
+      /* Testimonials */
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .test {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+      .stars {
+        color: #f5b447;
+        margin-bottom: 8px;
+      }
+
+      /* Contact */
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 18px;
+        align-items: start;
+      }
+      .map {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        min-height: 260px;
+      }
+      form {
+        background: var(--card);
+        padding: 16px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ececec;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 24px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* lightbox */
+      .lb {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 8, 6, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 90;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s;
+      }
+      .lb.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .lb img {
+        max-width: 94%;
+        max-height: 88%;
+        border-radius: 8px;
+      }
+
+      /* responsive */
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+        .contact {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        h1 {
+          font-size: 24px;
+        }
+        nav a {
+          display: none;
+        }
+      }
+
+      /* subtle reveals */
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: all 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* whatsapp floating */
+      .wa {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        background: #25d366;
+        color: white;
+        width: 56px;
+        height: 56px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        z-index: 80;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="nav">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div class="logo">GE</div>
+            <div>
+              <div style="font-weight: 700">Green Escape</div>
+              <div style="font-size: 12px; color: var(--muted)">
+                Yakkala — Near Colombo–Kandy Road
+              </div>
+            </div>
+          </div>
+          <nav>
+            <a href="#home">Home</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#compare">Before & After</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero">
+          <div class="hero-card reveal" id="heroCard">
+            <h1>Professional outdoor location for portraits & events</h1>
+            <p class="sub">
+              A private green setting framed by rubber-tree arches — ideal for
+              wedding portraits, family shoots and commercial photography. 1 km
+              from Colombo–Kandy main road.
+            </p>
+            <div class="hero-cta">
+              <a class="btn" href="#contact">Book Now — LKR 5,000</a>
+              <a class="btn ghost" href="#compare">See before/after</a>
+            </div>
+            <ul
+              style="margin-top: 16px; color: var(--muted); padding-left: 18px"
+            >
+              <li>3-hour session — LKR 5,000</li>
+              <li>On-site parking</li>
+              <li>Small groups — private location</li>
+            </ul>
+          </div>
+
+          <aside class="reveal" style="align-self: stretch">
+            <div class="compare" id="compare">
+              <!-- bottom image (after) -->
+              <img
+                src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d"
+                alt="After - golden hour"
+                aria-hidden
+              />
+              <!-- top image (before) inside clipping -->
+              <div
+                id="topImage"
+                style="position: absolute; inset: 0; overflow: hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=cc0f1cf7f9a8c9f3b9f1f2de8a89e8d1"
+                  alt="Before - morning"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                    transform: translateZ(0);
+                  "
+                />
+              </div>
+              <div class="resize-handle" id="handle"></div>
+              <div class="handle-dot" aria-hidden></div>
+            </div>
+          </aside>
+        </section>
+
+        <section id="gallery" class="section">
+          <h2>Gallery</h2>
+          <div class="gallery reveal" id="galleryGrid">
+            <div class="thumb">
+              <img
+                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b8d4d6f28c3a2ad8b3e2d7f9c9a0b6c"
+                alt="Couple"
+              />
+            </div>
+            <div class="thumb">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=97a6f7d8e9d6d5a5c6d7e8f9a0b1c2d3"
+                alt="Family"
+              />
+            </div>
+            <div class="thumb">
+              <img
+                src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=ad3a4b5c6d7e8f90123456789abcdef0"
+                alt="Birthday"
+              />
+            </div>
+            <div class="thumb">
+              <img
+                src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=23456789abcdef0123456789abcdef01"
+                alt="Anniversary"
+              />
+            </div>
+            <div class="thumb">
+              <img
+                src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c9c6d5c4b3a2f1e0d9c8b7a6f5e4d3c"
+                alt="Nature"
+              />
+            </div>
+            <div class="thumb">
+              <img
+                src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d"
+                alt="Portrait"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="testimonials" class="section">
+          <h2>Testimonials</h2>
+          <div class="testimonials reveal">
+            <div class="test">
+              <div class="stars">★★★★★</div>
+              <div style="font-weight: 700">Anjali & Harsha</div>
+              <div style="color: var(--muted); margin-top: 8px">
+                "The light at Green Escape during golden hour made our portraits
+                magical. Staff were helpful and the space is very private."
+              </div>
+            </div>
+            <div class="test">
+              <div class="stars">★★★★★</div>
+              <div style="font-weight: 700">Priya (Photographer)</div>
+              <div style="color: var(--muted); margin-top: 8px">
+                "Great location — easy to work with and consistently beautiful
+                at different times of day. Highly recommend for editorial
+                shoots."
+              </div>
+            </div>
+            <div class="test">
+              <div class="stars">★★★★★</div>
+              <div style="font-weight: 700">Kamal & Family</div>
+              <div style="color: var(--muted); margin-top: 8px">
+                "We celebrated grandma's 70th here. Plenty of parking and a calm
+                space. Photos turned out fantastic."
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="section">
+          <h2>Contact & Booking</h2>
+          <div class="contact reveal">
+            <form onsubmit="return handleContact(event)">
+              <input name="name" placeholder="Full name" required />
+              <input name="phone" placeholder="Phone / WhatsApp" required />
+              <input name="email" placeholder="Email (optional)" />
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"
+              >
+                <input name="date" type="date" required />
+                <select name="slot" required>
+                  <option value="morning">Morning (8–11)</option>
+                  <option value="afternoon">Afternoon (12–3)</option>
+                  <option value="evening">Evening (4–7)</option>
+                </select>
+              </div>
+              <textarea
+                name="message"
+                placeholder="Any details (photographer, props, requests)"
+              ></textarea>
+              <div style="display: flex; gap: 10px; align-items: center">
+                <button class="btn" type="submit">Send Request</button>
+                <a class="btn ghost" href="mailto:info@greenescape.lk">Email</a>
+              </div>
+              <div
+                style="margin-top: 10px; color: var(--muted); font-size: 14px"
+              >
+                Or message on WhatsApp:
+                <a
+                  href="https://wa.me/9477xxxxxxx?text=Hi%20Green%20Escape%20I%27m%20interested%20in%20booking"
+                  target="_blank"
+                  >+94 77 xxxxxxx</a
+                >
+              </div>
+            </form>
+
+            <div>
+              <div class="map">
+                <!-- Google Maps embed centered on Yakkala, Sri Lanka -->
+                <iframe
+                  title="map"
+                  src="https://www.google.com/maps?q=Yakkala+Sri+Lanka&output=embed"
+                  width="100%"
+                  height="260"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <div
+                style="margin-top: 12px; color: var(--muted); font-size: 14px"
+              >
+                Price: <strong>LKR 5,000</strong> per 3-hour session • Parking
+                available • Deposit required to confirm.
+              </div>
+            </div>
+          </div>
+          <div
+            id="contactNote"
+            style="margin-top: 12px; color: var(--muted)"
+          ></div>
+        </section>
+      </main>
+
+      <footer class="reveal">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+          "
+        >
+          <div>
+            <div style="font-weight: 700">Green Escape — Photo Location</div>
+            <div style="color: var(--muted); font-size: 13px">
+              Yakkala, Western Province • Near Colombo–Kandy Road
+            </div>
+          </div>
+          <div style="color: var(--muted); font-size: 13px">
+            © <span id="yr"></span> Green Escape
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="lb" id="lb"><img id="lbImg" src="" alt="preview" /></div>
+    <a
+      class="wa"
+      href="https://wa.me/9477xxxxxxx?text=Hi%20Green%20Escape%20I%27d%20like%20to%20book%20a%20session"
+      target="_blank"
+      aria-label="WhatsApp"
+      >📲</a
+    >
+
+    <script>
+      // small helpers
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // reveal on load
+      window.addEventListener("load", () =>
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el, i) =>
+            setTimeout(() => el.classList.add("show"), 100 * i)
+          )
+      );
+
+      // Before/After slider logic
+      (function () {
+        const compare = document.querySelector(".compare");
+        if (!compare) return;
+        const topImage = document.getElementById("topImage");
+        const handle = document.getElementById("handle");
+        let dragging = false;
+
+        function setClip(x) {
+          const rect = compare.getBoundingClientRect();
+          let pos = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+          topImage.style.width = pos * 100 + "%";
+          handle.style.left = pos * 100 + "%";
+          document.querySelector(".handle-dot").style.left = pos * 100 + "%";
+        }
+
+        // initialize at 50%
+        setClip(compare.getBoundingClientRect().left + compare.offsetWidth / 2);
+
+        function start(e) {
+          dragging = true;
+          document.body.style.cursor = "ew-resize";
+        }
+        function stop() {
+          dragging = false;
+          document.body.style.cursor = "";
+        }
+        function move(e) {
+          if (!dragging) return;
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          setClip(clientX);
+        }
+
+        handle.addEventListener("mousedown", start);
+        handle.addEventListener("touchstart", start);
+        window.addEventListener("mouseup", stop);
+        window.addEventListener("touchend", stop);
+        window.addEventListener("mousemove", move);
+        window.addEventListener("touchmove", move, { passive: false });
+
+        // allow click on compare area to move handle
+        compare.addEventListener("click", (e) => {
+          const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+          setClip(clientX);
+        });
+
+        // accessibility: keyboard arrows
+        handle.tabIndex = 0;
+        handle.addEventListener("keydown", (e) => {
+          const rect = compare.getBoundingClientRect();
+          const cur = parseFloat(topImage.style.width) || 50;
+          if (e.key === "ArrowLeft")
+            setClip(rect.left + rect.width * (Math.max(0, cur - 5) / 100));
+          if (e.key === "ArrowRight")
+            setClip(rect.left + rect.width * (Math.min(100, cur + 5) / 100));
+        });
+      })();
+
+      // Gallery lightbox
+      document.getElementById("galleryGrid").addEventListener("click", (e) => {
+        const thumb = e.target.closest(".thumb");
+        if (!thumb) return;
+        const img = thumb.querySelector("img");
+        document.getElementById("lbImg").src = img.src.replace(
+          "w=800",
+          "w=1600"
+        );
+        document.getElementById("lb").classList.add("open");
+      });
+      document
+        .getElementById("lb")
+        .addEventListener("click", () =>
+          document.getElementById("lb").classList.remove("open")
+        );
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape")
+          document.getElementById("lb").classList.remove("open");
+      });
+
+      // Contact form demo handler
+      function handleContact(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const data = Object.fromEntries(fd.entries());
+        document.getElementById("contactNote").textContent = `Thanks ${
+          data.name || ""
+        }. We received your request for ${data.date}. We'll contact you on ${
+          data.phone || ""
+        }. (Demo — no email sent.)`;
+        e.target.reset();
+        return false;
+      }
+
+      // make thumbs keyboard accessible
+      document.querySelectorAll(".thumb").forEach((t) => {
+        t.tabIndex = 0;
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") t.click();
+        });
+      });
+    </script>
+  </body>
+</html>
